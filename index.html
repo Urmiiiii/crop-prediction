@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html >
+<!--From https://codepen.io/frytyler/pen/EGdtg-->
+<head>
+  <meta charset="UTF-8">
+  <title>ML API</title>
+  <!-- <link rel="stylesheet"href="style.css"> -->
+
+<link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<!--    <link rel="stylesheet" href="styles.css">-->
+
+     <style>
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Background */
+body {
+  background: url("farm.jpg") center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main container */
+.container {
+  width: 700px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  color: #16325c;
+  margin-bottom: 20px;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Inputs */
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.2);
+}
+
+/* Button container (all buttons in one line) */
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Buttons */
+button {
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover {
+  background: #43a047;
+  transform: translateY(-2px);
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+  .container { width: 90%; }
+  .btn-row { flex-direction: column; }
+}
+
+
+</style>
+</head>
+<body>
+ <div class="login">
+	<h1>Crop Prediction Model</h1>
+    <!-- N	P	K	temperature	humidity	ph	rainfall	label -->
+     <!-- Main Input For Receiving Query to our ML -->
+    <form action="{{ url_for('predict')}}"method="post">
+    	<input type="text" name="Nitrogen" placeholder="Nitrogen" required="required" />
+        <input type="text" name="Phosphorus" placeholder="Phosphorus" required="required" />
+		<input type="text" name="Potassium" placeholder="Potassium" required="required" />
+        <input type="text" name="temperature" placeholder="temperature" required="required" />
+        <input type="text" name="humidity" placeholder="humidity" required="required" />
+		<input type="text" name="pH" placeholder="pH" required="required" />
+        <input type="text" name="rainfall" placeholder="rainfall" required="required" />
+
+        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+    </form>
+
+   <br>
+   <br>
+     <h1 id="predi">
+   {{ prediction_text }}
+     </h1>
+
+ </div>
+
+
+</body>
+</html>
